@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Build and output
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+
+# Testing
+.jest/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
+*.pid
+*.seed
+.cache/
+
+# Backups
+backups/
+*.backup
