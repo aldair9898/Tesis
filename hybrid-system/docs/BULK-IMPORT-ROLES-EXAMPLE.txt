@@ -1,0 +1,110 @@
+// Ejemplo de datos para importación masiva de puestos
+// Copie y pegue estos datos (o modifíquelos según necesite) en el diálogo de importación masiva
+// Formato: Nombre Puesto | slug_puesto | Descripción (opcional)
+
+Gerente General | manager_general | Gestión general de la empresa
+Gerente de Ventas | manager_sales | Gestión de ventas y comercialización
+Gerente de Operaciones | manager_operations | Gestión operativa y logística
+Gerente de Recursos Humanos | manager_hr | Gestión de personas y cultura
+Gerente Financiero | manager_finance | Gestión financiera y contable
+Gerente de Tecnología | manager_it | Gestión de sistemas y tecnología
+Gerente de Calidad | manager_quality | Control y aseguramiento de calidad
+Gerente de Proyectos | manager_projects | Gestión de proyectos
+Supervisor de Ventas | supervisor_sales | Supervisión de equipo de ventas
+Supervisor de Producción | supervisor_production | Supervisión de producción
+Supervisor de Almacén | supervisor_warehouse | Supervisión de almacenamiento
+Analista de Sistemas | analyst_systems | Análisis y diseño de sistemas
+Analista de Calidad | analyst_quality | Análisis de calidad
+Analista Financiero | analyst_finance | Análisis financiero
+Especialista en Seguridad | specialist_security | Seguridad informática
+Especialista en Redes | specialist_networks | Administración de redes
+Especialista en Base de Datos | specialist_databases | Administración de bases de datos
+Contador | contador | Gestión contable
+Contador Junior | contador_junior | Contabilidad general
+Asistente Contable | assistant_accounting | Asistencia contable
+Vendedor Senior | salesman_senior | Ventas senior
+Vendedor | salesman | Ventas general
+Vendedor Junior | salesman_junior | Ventas junior
+Representante de Ventas | sales_rep | Representación de ventas
+Ejecutivo Comercial | commercial_executive | Ejecución comercial
+Coordinador de Logística | coordinator_logistics | Coordinación de logística
+Coordinador de Almacén | coordinator_warehouse | Coordinación de almacenamiento
+Coordinador de Ventas | coordinator_sales | Coordinación de ventas
+Coordinador de Recursos Humanos | coordinator_hr | Coordinación de RRHH
+Coordinador de Proyectos | coordinator_projects | Coordinación de proyectos
+Asistente de Recursos Humanos | assistant_hr | Asistencia en RRHH
+Asistente de Ventas | assistant_sales | Asistencia en ventas
+Asistente Administrativo | assistant_admin | Asistencia administrativa
+Recepcionista | receptionist | Recepción
+Secretaria | secretary | Secretaría
+Técnico de Soporte | technician_support | Soporte técnico
+Técnico de Mantenimiento | technician_maintenance | Mantenimiento técnico
+Técnico de Redes | technician_networks | Soporte de redes
+Electricista | electrician | Mantenimiento eléctrico
+Mecánico | mechanic | Mantenimiento mecánico
+Operador | operator | Operación de equipos
+Operador de Máquinas | machine_operator | Operación de máquinas
+Obrero | worker | Trabajos generales
+Peón | laborer | Labores varias
+Personal de Limpieza | cleaning_staff | Limpieza e higiene
+Personal de Seguridad | security_staff | Seguridad y vigilancia
+Guardia | guard | Guardianía
+Transportista | driver | Transporte y distribución
+Mensajero | messenger | Mensajería
+Telefonista | telephonist | Atención telefónica
+Auditor | auditor | Auditoría
+Auditor Interno | internal_auditor | Auditoría interna
+Compliance Officer | compliance_officer | Cumplimiento normativo
+Oficial de Cumplimiento | compliance_official | Oficial de cumplimiento
+Especialista en Cumplimiento | compliance_specialist | Especialista en cumplimiento
+Director Ejecutivo | executive_director | Dirección ejecutiva
+Director de Área | area_director | Dirección de área
+Jefe de Departamento | department_head | Jefatura de departamento
+Jefe de Equipo | team_lead | Liderazgo de equipo
+Capacitador | trainer | Capacitación
+Consultor | consultant | Consultoría
+Asesor | advisor | Asesoramiento
+Investigador | researcher | Investigación
+Desarrollador | developer | Desarrollo de software
+Desarrollador Senior | senior_developer | Desarrollo senior
+Desarrollador Junior | junior_developer | Desarrollo junior
+Programador | programmer | Programación
+Ingeniero de Software | software_engineer | Ingeniería de software
+Diseñador Gráfico | graphic_designer | Diseño gráfico
+Diseñador UI/UX | ui_ux_designer | Diseño de interfaz
+Especialista en Marketing | marketing_specialist | Marketing
+Especialista en Comunicación | communication_specialist | Comunicación
+Especialista en Publicidad | advertising_specialist | Publicidad
+Especialista en Redes Sociales | social_media_specialist | Redes sociales
+Community Manager | community_manager | Gestión de comunidades
+Gerente de Marca | brand_manager | Gestión de marcas
+Estratega Digital | digital_strategist | Estrategia digital
+Analista de Datos | data_analyst | Análisis de datos
+Científico de Datos | data_scientist | Ciencia de datos
+Especialista en Business Intelligence | bi_specialist | Business Intelligence
+Especialista en ERP | erp_specialist | Sistemas ERP
+Especialista en CRM | crm_specialist | Sistemas CRM
+Administrador de Base de Datos | dba | Administración de BD
+Arquitecto de Sistemas | systems_architect | Arquitectura de sistemas
+Administrador de Sistemas | sysadmin | Administración de sistemas
+Especialista en Ciberseguridad | cybersecurity_specialist | Ciberseguridad
+Oficial de Datos | data_officer | Oficial de datos
+Oficial de Privacidad | privacy_officer | Oficial de privacidad
+Abogado Corporativo | corporate_lawyer | Asesoría legal
+Abogado Laboral | labor_lawyer | Asesor laboral
+Notario | notary | Notaría
+Mediador | mediator | Mediación
+Arbitro | arbitrator | Arbitraje
+Jefe de Cumplimiento Normativo | head_compliance | Jefatura de cumplimiento
+Gerente de Riesgos | risk_manager | Gestión de riesgos
+Especialista en Seguros | insurance_specialist | Seguros
+Agente de Seguros | insurance_agent | Agencia de seguros
+Corredor de Seguros | insurance_broker | Corretaje de seguros
+Corrector de Bolsa | stock_broker | Corretaje bursátil
+Asesor Financiero | financial_advisor | Asesoramiento financiero
+Gestor de Inversiones | investment_manager | Gestión de inversiones
+Analista de Inversiones | investment_analyst | Análisis de inversiones
+Corrector de Valores | securities_broker | Corretaje de valores
+Funcionario Público | public_official | Función pública
+Diputado | deputy | Diputación
+Senador | senator | Senadoría
