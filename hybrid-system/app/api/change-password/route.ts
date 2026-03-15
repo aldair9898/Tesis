@@ -28,9 +28,10 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { email, currentPassword, newPassword, systemName = 'AWS' } = body;
 
-    if (!email || !currentPassword || !newPassword) {
+    // Basic validation: email and newPassword are always required
+    if (!email || !newPassword) {
       return NextResponse.json(
-        { success: false, error: 'Email, currentPassword y newPassword son requeridos' },
+        { success: false, error: 'Email y newPassword son requeridos' },
         { status: 400 }
       );
     }
@@ -56,7 +57,10 @@ export async function POST(request: NextRequest) {
 
     const userDoc = usersSnapshot.docs[0];
     const userId = userDoc.id;
-    console.log(`[CHANGE_PASSWORD] User found: ${userId}`);
+    const userData = userDoc.data();
+    // If currentPassword is empty/not provided OR requiresPasswordChange is true, treat as temporary password change
+    const isTemporaryPassword = !currentPassword || userData?.requiresPasswordChange === true;
+    console.log(`[CHANGE_PASSWORD] User found: ${userId}, isTemporaryPassword: ${isTemporaryPassword}, currentPasswordProvided: ${!!currentPassword}`);
 
     // Step 2: Get current system access record
     const systemAccessSnapshot = await db
@@ -79,25 +83,39 @@ export async function POST(request: NextRequest) {
     const systemAccess = systemAccessDoc.data();
     console.log(`[CHANGE_PASSWORD] System access found: ${systemName}`);
 
-    // Step 3: Verify current password
-    let currentPasswordValid = false;
+    // Step 3: Verify current password (only if not a temporary password change)
+    console.log('[CHANGE_PASSWORD] Current password validation needed:', !isTemporaryPassword);
 
-    console.log('[CHANGE_PASSWORD] Verifying current password...');
+    if (!isTemporaryPassword) {
+      // For regular password changes, verify the current password
+      if (!currentPassword) {
+        return NextResponse.json(
+          { success: false, error: 'currentPassword es requerido para cambios de contraseña regular' },
+          { status: 400 }
+        );
+      }
 
-    if (systemAccess.password?.startsWith('$2b$')) {
-      // Hashed password
-      currentPasswordValid = await bcrypt.compare(currentPassword, systemAccess.password);
+      let currentPasswordValid = false;
+      console.log('[CHANGE_PASSWORD] Verifying current password...');
+
+      if (systemAccess.password?.startsWith('$2b$')) {
+        // Hashed password
+        currentPasswordValid = await bcrypt.compare(currentPassword, systemAccess.password);
+      } else {
+        // Plain text password
+        currentPasswordValid = systemAccess.password === currentPassword;
+      }
+
+      if (!currentPasswordValid) {
+        console.warn(`[CHANGE_PASSWORD] Invalid current password for ${userId}`);
+        return NextResponse.json(
+          { success: false, error: 'Contraseña actual incorrecta' },
+          { status: 401 }
+        );
+      }
     } else {
-      // Plain text password
-      currentPasswordValid = systemAccess.password === currentPassword;
-    }
-
-    if (!currentPasswordValid) {
-      console.warn(`[CHANGE_PASSWORD] Invalid current password for ${userId}`);
-      return NextResponse.json(
-        { success: false, error: 'Contraseña actual incorrecta' },
-        { status: 401 }
-      );
+      // For temporary password changes, skip current password verification
+      console.log('[CHANGE_PASSWORD] Skipping current password verification for temporary password change');
     }
 
     // Step 4: Hash new password

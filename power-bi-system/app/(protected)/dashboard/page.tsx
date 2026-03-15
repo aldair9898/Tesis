@@ -63,7 +63,6 @@ function PasswordChangeModal({
   userEmail: string;
   onPasswordChanged: (updatedUser: UserAccess) => void;
 }) {
-  const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPasswords, setShowPasswords] = useState(false);
@@ -76,11 +75,6 @@ function PasswordChangeModal({
     setError('');
     setSuccess('');
 
-    if (!currentPassword) {
-      setError('La contraseña actual es requerida');
-      return;
-    }
-
     if (newPassword !== confirmPassword) {
       setError('Las contraseñas no coinciden');
       return;
@@ -91,16 +85,11 @@ function PasswordChangeModal({
       return;
     }
 
-    if (newPassword === currentPassword) {
-      setError('La nueva contraseña debe ser diferente a la actual');
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
       console.log('[MODAL] Changing password...');
-      const result = await changePassword(userEmail, currentPassword, newPassword);
+      const result = await changePassword(userEmail, '', newPassword);
 
       if (result.success) {
         // Use revalidated user if available, otherwise use localStorage
@@ -169,29 +158,6 @@ function PasswordChangeModal({
               {success}
             </div>
           )}
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Contraseña Actual
-            </label>
-            <div className="relative">
-              <input
-                type={showPasswords ? 'text' : 'password'}
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                placeholder="••••••••"
-                disabled={isSubmitting}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none disabled:bg-gray-100"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPasswords(!showPasswords)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
-              >
-                {showPasswords ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Nueva Contraseña</label>

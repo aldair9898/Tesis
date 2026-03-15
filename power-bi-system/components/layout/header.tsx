@@ -22,10 +22,10 @@ export function Header({ user }: { user: UserAccess | null }) {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
-              AWS
+            <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-amber-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+              PBI
             </div>
-            <span className="text-xl font-bold text-gray-900 hidden sm:inline">AWS System</span>
+            <span className="text-xl font-bold text-gray-900 hidden sm:inline">Power BI System</span>
           </div>
 
           {/* Desktop Navigation */}
@@ -54,7 +54,7 @@ export function Header({ user }: { user: UserAccess | null }) {
                     <p className="text-sm font-medium text-gray-900">{user.firstName}</p>
                     <p className="text-xs text-gray-500">{user.roleName}</p>
                   </div>
-                  <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                  <div className="w-9 h-9 bg-gradient-to-br from-orange-500 to-amber-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
                     {user.firstName.charAt(0)}
                   </div>
                 </div>

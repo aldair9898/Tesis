@@ -48,7 +48,7 @@ export async function verifyUserAccess(email: string, password: string): Promise
       body: JSON.stringify({
         email: email.toLowerCase(),
         password,
-        systemName: 'AWS', // Verify access to AWS system
+        systemName: 'Power BI', // Verify access to Power BI system
       }),
     });
 

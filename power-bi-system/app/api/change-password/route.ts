@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { email, currentPassword, newPassword } = body;
 
-    if (!email || !currentPassword || !newPassword) {
+    if (!email || !newPassword) {
       return NextResponse.json(
         { success: false, error: 'Missing required fields' },
         { status: 400 }
@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
         email: email.toLowerCase(),
         currentPassword,
         newPassword,
-        systemName: 'AWS',
+        systemName: 'Power BI',
       }),
     });
 

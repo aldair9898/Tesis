@@ -1,5 +1,5 @@
 /**
- * API Endpoint: Obtener Detalles de Acceso del Usuario en AWS
+ * API Endpoint: Obtener Detalles de Acceso del Usuario en Power BI
  * POST /api/user/access-details
  */
 
@@ -39,10 +39,10 @@ export async function POST(request: Request) {
 
     const userId = userSnapshot.docs[0].id;
 
-    // Get AWS system access details for this user
+    // Get Power BI system access details for this user
     const systemAccessRef = adminDb.collection(`users/${userId}/systemAccess`);
     const systemAccessSnapshot = await systemAccessRef
-      .where('systemName', '==', 'AWS')
+      .where('categoryName', '==', 'Power BI')
       .limit(1)
       .get();
 
